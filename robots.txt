@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://url-checker.vercel.app/sitemap.xml

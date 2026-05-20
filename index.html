@@ -1,13 +1,96 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <!-- Primary Meta -->
+  <meta name="description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
+  <meta name="keywords" content="url checker, url validator, url parser online, url encode decode, query string parser, url检查">
+  <meta name="author" content="Dudu Tools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://url-checker.vercel.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="URL Checker - 免费在线工具">
+  <meta property="og:description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
+  <meta property="og:url" content="https://url-checker.vercel.app/">
+  <meta property="og:image" content="https://url-checker.vercel.app/og-image.png">
+  <meta property="og:site_name" content="URL Checker">
+  <meta property="og:locale" content="zh_CN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="URL Checker - 免费在线工具">
+  <meta name="twitter:description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
+  <meta name="twitter:image" content="https://url-checker.vercel.app/og-image.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>URL Checker - URL 验证与解析工具</title>
-  <meta name="description" content="免费在线 URL 验证检查工具。URL 语法验证、结构解析、批量检查、编码解码、查询参数解析。浏览器端处理。">
-  <meta name="keywords" content="url checker, url validator, url parser, url encoder decoder, query string parser, 在线URL检查">
-  <link rel="canonical" href="https://url-checker.vercel.app/">
+  <title>URL Checker - 免费在线工具 | 浏览器端处理 · 隐私安全</title>
   <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "URL Checker",
+  "description": "URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。",
+  "url": "https://url-checker.vercel.app/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "URL语法验证与结构解析",
+    "批量URL有效性检查",
+    "URL编码/解码",
+    "查询参数解析为表格",
+    "HTTPS安全检查",
+    "IP直连与域名检测"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "URL Checker 能检查哪些内容？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "检查 URL 语法有效性，解析协议、主机、端口、路径、查询参数、Hash 等全部组件，并做安全检查。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何批量验证 URL？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "切换到\"批量检查\"标签页，每行输入一个 URL，点击验证即可看到每个 URL 的有效性状态。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "URL 安全检查包含什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "检测是否使用 HTTPS、主机是域名还是 IP 地址、是否包含查询参数等安全指标。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "查询参数解析有什么用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "将 URL 中的查询字符串解析为键值对表格，显示编码前后的参数值，方便调试和排查问题。"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="header">
