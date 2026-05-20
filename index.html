@@ -1,103 +1,116 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <!-- Primary Meta -->
-  <meta name="description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
-  <meta name="keywords" content="url checker, url validator, url parser online, url encode decode, query string parser, url检查">
+  <meta name="description" content="Validate, parse, encode, decode, and inspect URLs online. Check URL structure, query parameters, HTTPS usage, and batch URL validity.">
+  <meta name="keywords" content="url checker, url validator, url parser, url encoder, url decoder, query string parser, batch url checker">
   <meta name="author" content="Dudu Tools">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://url-checker.vercel.app/">
-
-  <!-- Open Graph -->
+  <link rel="alternate" hreflang="en" href="https://url-checker.vercel.app/">
+  <link rel="alternate" hreflang="zh-CN" href="https://url-checker.vercel.app/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://url-checker.vercel.app/">
+<!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="URL Checker - 免费在线工具">
-  <meta property="og:description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
+  <meta property="og:title" content="URL Checker, Validator and Parser Online">
+  <meta property="og:description" content="Validate, parse, encode, decode, and inspect URLs online. Check URL structure, query parameters, HTTPS usage, and batch URL validity.">
   <meta property="og:url" content="https://url-checker.vercel.app/">
-  <meta property="og:image" content="https://url-checker.vercel.app/og-image.png">
-  <meta property="og:site_name" content="URL Checker">
-  <meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="URL Checker">
+  <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="URL Checker - 免费在线工具">
-  <meta name="twitter:description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
-  <meta name="twitter:image" content="https://url-checker.vercel.app/og-image.png">
-  <meta charset="UTF-8">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="URL Checker, Validator and Parser Online">
+  <meta name="twitter:description" content="Validate, parse, encode, decode, and inspect URLs online. Check URL structure, query parameters, HTTPS usage, and batch URL validity.">
+<meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>URL Checker - 免费在线工具 | 浏览器端处理 · 隐私安全</title>
+  <title>URL Checker, Validator and Parser Online</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "URL Checker",
-  "description": "URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。",
+  "description": "Validate, parse, encode, decode, and inspect URLs online. Check URL structure, query parameters, HTTPS usage, and batch URL validity.",
   "url": "https://url-checker.vercel.app/",
+  "inLanguage": "en",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "All",
   "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
   "featureList": [
-    "URL语法验证与结构解析",
-    "批量URL有效性检查",
-    "URL编码/解码",
-    "查询参数解析为表格",
-    "HTTPS安全检查",
-    "IP直连与域名检测"
-  ]
+    "Validate URL syntax",
+    "Parse protocol, host, path, query, and hash",
+    "Batch check multiple URLs",
+    "Encode and decode URL strings",
+    "Parse query strings into key-value rows",
+    "Check HTTPS and IP-host indicators"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Dudu Tools"
+  }
 }
   </script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "inLanguage": "en",
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "URL Checker 能检查哪些内容？",
+      "name": "What does URL Checker validate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "检查 URL 语法有效性，解析协议、主机、端口、路径、查询参数、Hash 等全部组件，并做安全检查。"
+        "text": "It checks URL syntax and parses components such as protocol, host, port, path, query parameters, and hash."
       }
     },
     {
       "@type": "Question",
-      "name": "如何批量验证 URL？",
+      "name": "Can I batch check URLs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "切换到\"批量检查\"标签页，每行输入一个 URL，点击验证即可看到每个 URL 的有效性状态。"
+        "text": "Yes. Use the batch tab, enter one URL per line, and validate them together."
       }
     },
     {
       "@type": "Question",
-      "name": "URL 安全检查包含什么？",
+      "name": "Does it support URL encoding and decoding?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "检测是否使用 HTTPS、主机是域名还是 IP 地址、是否包含查询参数等安全指标。"
+        "text": "Yes. The tool can encode or decode URL strings and query parameter values."
       }
     },
     {
       "@type": "Question",
-      "name": "查询参数解析有什么用？",
+      "name": "Is this a live uptime checker?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "将 URL 中的查询字符串解析为键值对表格，显示编码前后的参数值，方便调试和排查问题。"
+        "text": "No. It validates and parses URL structure in the browser; it is not a network uptime monitor."
       }
     }
   ]
 }
   </script>
+
+  <!-- Vercel Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Vercel Speed Insights -->
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </head>
 <body>
   <header class="header">
     <div class="container">
       <div class="header-inner">
         <h1 class="logo">🔗 URL Checker</h1>
-        <p class="tagline">URL 验证 · 结构解析 · 批量检查 · 编码解码 · 查询参数解析</p>
+        <p class="tagline">Validate URLs · parse structure · batch check · encode and decode · inspect query parameters</p>
+        <nav class="language-switcher" aria-label="Language"><a class="active" href="./" lang="en">EN</a><a class="" href="zh/" lang="zh-CN">中文</a></nav>
       </div>
     </div>
   </header>
@@ -107,19 +120,19 @@
     <nav class="tabs" role="tablist">
       <button class="tab active" role="tab" aria-selected="true" data-tab="checker" tabindex="0">
         <span class="tab-icon">✅</span>
-        <span class="tab-label">验证与解析</span>
+        <span class="tab-label">Validate/Parse</span>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="batch" tabindex="-1">
         <span class="tab-icon">📋</span>
-        <span class="tab-label">批量检查</span>
+        <span class="tab-label">Batch check</span>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="encode" tabindex="-1">
         <span class="tab-icon">🔒</span>
-        <span class="tab-label">编码/解码</span>
+        <span class="tab-label">Encode/Decode</span>
       </button>
       <button class="tab" role="tab" aria-selected="false" data-tab="querystring" tabindex="-1">
         <span class="tab-icon">🔍</span>
-        <span class="tab-label">查询参数</span>
+        <span class="tab-label">Query parameters</span>
       </button>
     </nav>
 
@@ -127,16 +140,16 @@
     <section class="tab-panel active" id="panel-checker" role="tabpanel">
       <div class="panel-body">
         <div class="input-group">
-          <label for="check-input">输入 URL</label>
+          <label for="check-input">Input URL</label>
           <div class="input-row">
             <input type="url" id="check-input" class="url-input" placeholder="https://example.com/path?query=value#fragment" spellcheck="false">
-            <button class="btn btn-primary" onclick="checkURL()">🔍 检查</button>
-            <button class="btn btn-sm" onclick="loadUrlSample()">📝 示例</button>
+            <button class="btn btn-primary" onclick="checkURL()">Check</button>
+            <button class="btn btn-sm" onclick="loadUrlSample()">Sample</button>
           </div>
         </div>
 
         <div id="check-result" class="result-section">
-          <div class="placeholder-text">输入 URL 后点击检查</div>
+          <div class="placeholder-text">Enter a URL and click check</div>
         </div>
       </div>
     </section>
@@ -145,17 +158,17 @@
     <section class="tab-panel" id="panel-batch" role="tabpanel" hidden>
       <div class="panel-body">
         <div class="input-group">
-          <label for="batch-input">批量输入 URL（每行一个）</label>
+          <label for="batch-input">Batch input URLs, one per line</label>
           <textarea id="batch-input" class="code-editor" placeholder="https://example.com&#10;https://google.com&#10;not-a-url&#10;ftp://files.example.org" spellcheck="false"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn-primary" onclick="batchCheck()">✅ 批量验证</button>
-          <button class="btn btn-sm" onclick="loadBatchSample()">📝 示例</button>
-          <button class="btn btn-sm" onclick="clearBatch()">清空</button>
+          <button class="btn btn-primary" onclick="batchCheck()">Batch validate</button>
+          <button class="btn btn-sm" onclick="loadBatchSample()">Sample</button>
+          <button class="btn btn-sm" onclick="clearBatch()">Clear</button>
           <span id="batch-stats" class="stats-text"></span>
         </div>
         <div id="batch-result" class="result-section batch-result">
-          <div class="placeholder-text">点击「批量验证」检查所有 URL</div>
+          <div class="placeholder-text">Click batch validate to check all URLs</div>
         </div>
       </div>
     </section>
@@ -164,25 +177,25 @@
     <section class="tab-panel" id="panel-encode" role="tabpanel" hidden>
       <div class="panel-body">
         <div class="direction-bar">
-          <button class="dir-btn active" data-dir="encode">编码 →</button>
-          <button class="dir-btn" data-dir="decode">← 解码</button>
+          <button class="dir-btn active" data-dir="encode">Encode -></button>
+          <button class="dir-btn" data-dir="decode"><- Decode</button>
         </div>
         <div class="input-group">
-          <label for="enc-input">输入</label>
-          <textarea id="enc-input" class="code-editor" placeholder="粘贴要处理的文本..." spellcheck="false" style="min-height:140px"></textarea>
+          <label for="enc-input">Input</label>
+          <textarea id="enc-input" class="code-editor" placeholder="Paste text to process..." spellcheck="false" style="min-height:140px"></textarea>
         </div>
         <div class="action-bar">
-          <button class="btn btn-primary" onclick="processEncode()">⚡ 转换</button>
+          <button class="btn btn-primary" onclick="processEncode()">Convert</button>
           <label class="checkbox-label">
             <input type="checkbox" id="opt-encode-all" checked>
-            编码所有字符（encodeURIComponent）
+            Encode all characters (encodeURIComponent)
           </label>
         </div>
         <div class="input-group">
-          <label for="enc-output">输出</label>
-          <textarea id="enc-output" class="code-editor" readonly placeholder="结果将显示在这里..." spellcheck="false" style="min-height:140px"></textarea>
+          <label for="enc-output">Output</label>
+          <textarea id="enc-output" class="code-editor" readonly placeholder="The result will appear here..." spellcheck="false" style="min-height:140px"></textarea>
           <div class="editor-actions" style="margin-top: 6px;">
-            <button class="btn btn-sm" onclick="copyEncOutput()">📋 复制</button>
+            <button class="btn btn-sm" onclick="copyEncOutput()">Copy</button>
           </div>
         </div>
         <div id="enc-status" class="status-bar"></div>
@@ -193,24 +206,47 @@
     <section class="tab-panel" id="panel-querystring" role="tabpanel" hidden>
       <div class="panel-body">
         <div class="input-group">
-          <label for="qs-input">输入 URL 或查询字符串</label>
+          <label for="qs-input">Enter a URL or query string</label>
           <input type="text" id="qs-input" class="url-input" placeholder="?key1=value1&key2=value2&key3=a%20b%20c" spellcheck="false">
         </div>
         <div class="action-bar">
-          <button class="btn btn-primary" onclick="parseQueryString()">🔍 解析</button>
-          <button class="btn btn-sm" onclick="loadQSSample()">📝 示例</button>
+          <button class="btn btn-primary" onclick="parseQueryString()">Parse</button>
+          <button class="btn btn-sm" onclick="loadQSSample()">Sample</button>
         </div>
         <div id="qs-result" class="result-section">
-          <div class="placeholder-text">输入查询字符串后点击解析</div>
+          <div class="placeholder-text">Enter a query string and click parse</div>
         </div>
+      </div>
+    </section>
+    <section class="seo-content" aria-label="Tool guide and frequently asked questions">
+      <div class="seo-block">
+        <h2>What is URL Checker?</h2>
+        <p>A browser-based URL checker for validating URL syntax, parsing components, encoding or decoding strings, and inspecting query parameters.</p>
+      </div>
+      <div class="seo-grid">
+        <div class="seo-block">
+          <h2>Key Features</h2>
+          <ul><li>Validate URL syntax</li><li>Parse protocol, host, path, query, and hash</li><li>Batch check multiple URLs</li><li>Encode and decode URL strings</li><li>Parse query strings into key-value rows</li><li>Check HTTPS and IP-host indicators</li></ul>
+        </div>
+        <div class="seo-block">
+          <h2>Common Use Cases</h2>
+          <ul><li>Debug redirect URLs</li><li>Inspect tracking parameters</li><li>Validate URL lists</li><li>Encode query values safely</li></ul>
+        </div>
+      </div>
+      <div class="seo-block faq-list">
+        <h2>Frequently Asked Questions</h2>
+        <details><summary>What does URL Checker validate?</summary><p>It checks URL syntax and parses components such as protocol, host, port, path, query parameters, and hash.</p></details>
+        <details><summary>Can I batch check URLs?</summary><p>Yes. Use the batch tab, enter one URL per line, and validate them together.</p></details>
+        <details><summary>Does it support URL encoding and decoding?</summary><p>Yes. The tool can encode or decode URL strings and query parameter values.</p></details>
+        <details><summary>Is this a live uptime checker?</summary><p>No. It validates and parses URL structure in the browser; it is not a network uptime monitor.</p></details>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <p>🔗 URL Checker — 所有处理在浏览器端完成</p>
-      <p class="footer-small">纯前端工具 · 零服务端 · 隐私安全</p>
+      <p>🔗 URL Checker — All processing runs in your browser</p>
+      <p class="footer-small">Frontend-only tool · no server storage · privacy-first</p>
     </div>
   </footer>
 
