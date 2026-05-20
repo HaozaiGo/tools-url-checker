@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Checker - URL 验证与解析工具</title>
+  <meta name="description" content="免费在线 URL 验证检查工具。URL 语法验证、结构解析、批量检查、编码解码、查询参数解析。浏览器端处理。">
+  <meta name="keywords" content="url checker, url validator, url parser, url encoder decoder, query string parser, 在线URL检查">
+  <link rel="canonical" href="https://url-checker.vercel.app/">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <h1 class="logo">🔗 URL Checker</h1>
+        <p class="tagline">URL 验证 · 结构解析 · 批量检查 · 编码解码 · 查询参数解析</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container">
+    <!-- Tab Navigation -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="checker" tabindex="0">
+        <span class="tab-icon">✅</span>
+        <span class="tab-label">验证与解析</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="batch" tabindex="-1">
+        <span class="tab-icon">📋</span>
+        <span class="tab-label">批量检查</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="encode" tabindex="-1">
+        <span class="tab-icon">🔒</span>
+        <span class="tab-label">编码/解码</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="querystring" tabindex="-1">
+        <span class="tab-icon">🔍</span>
+        <span class="tab-label">查询参数</span>
+      </button>
+    </nav>
+
+    <!-- === Tab: URL Checker === -->
+    <section class="tab-panel active" id="panel-checker" role="tabpanel">
+      <div class="panel-body">
+        <div class="input-group">
+          <label for="check-input">输入 URL</label>
+          <div class="input-row">
+            <input type="url" id="check-input" class="url-input" placeholder="https://example.com/path?query=value#fragment" spellcheck="false">
+            <button class="btn btn-primary" onclick="checkURL()">🔍 检查</button>
+            <button class="btn btn-sm" onclick="loadUrlSample()">📝 示例</button>
+          </div>
+        </div>
+
+        <div id="check-result" class="result-section">
+          <div class="placeholder-text">输入 URL 后点击检查</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Tab: Batch === -->
+    <section class="tab-panel" id="panel-batch" role="tabpanel" hidden>
+      <div class="panel-body">
+        <div class="input-group">
+          <label for="batch-input">批量输入 URL（每行一个）</label>
+          <textarea id="batch-input" class="code-editor" placeholder="https://example.com&#10;https://google.com&#10;not-a-url&#10;ftp://files.example.org" spellcheck="false"></textarea>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="batchCheck()">✅ 批量验证</button>
+          <button class="btn btn-sm" onclick="loadBatchSample()">📝 示例</button>
+          <button class="btn btn-sm" onclick="clearBatch()">清空</button>
+          <span id="batch-stats" class="stats-text"></span>
+        </div>
+        <div id="batch-result" class="result-section batch-result">
+          <div class="placeholder-text">点击「批量验证」检查所有 URL</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Tab: Encode/Decode === -->
+    <section class="tab-panel" id="panel-encode" role="tabpanel" hidden>
+      <div class="panel-body">
+        <div class="direction-bar">
+          <button class="dir-btn active" data-dir="encode">编码 →</button>
+          <button class="dir-btn" data-dir="decode">← 解码</button>
+        </div>
+        <div class="input-group">
+          <label for="enc-input">输入</label>
+          <textarea id="enc-input" class="code-editor" placeholder="粘贴要处理的文本..." spellcheck="false" style="min-height:140px"></textarea>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="processEncode()">⚡ 转换</button>
+          <label class="checkbox-label">
+            <input type="checkbox" id="opt-encode-all" checked>
+            编码所有字符（encodeURIComponent）
+          </label>
+        </div>
+        <div class="input-group">
+          <label for="enc-output">输出</label>
+          <textarea id="enc-output" class="code-editor" readonly placeholder="结果将显示在这里..." spellcheck="false" style="min-height:140px"></textarea>
+          <div class="editor-actions" style="margin-top: 6px;">
+            <button class="btn btn-sm" onclick="copyEncOutput()">📋 复制</button>
+          </div>
+        </div>
+        <div id="enc-status" class="status-bar"></div>
+      </div>
+    </section>
+
+    <!-- === Tab: Query String === -->
+    <section class="tab-panel" id="panel-querystring" role="tabpanel" hidden>
+      <div class="panel-body">
+        <div class="input-group">
+          <label for="qs-input">输入 URL 或查询字符串</label>
+          <input type="text" id="qs-input" class="url-input" placeholder="?key1=value1&key2=value2&key3=a%20b%20c" spellcheck="false">
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="parseQueryString()">🔍 解析</button>
+          <button class="btn btn-sm" onclick="loadQSSample()">📝 示例</button>
+        </div>
+        <div id="qs-result" class="result-section">
+          <div class="placeholder-text">输入查询字符串后点击解析</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>🔗 URL Checker — 所有处理在浏览器端完成</p>
+      <p class="footer-small">纯前端工具 · 零服务端 · 隐私安全</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
