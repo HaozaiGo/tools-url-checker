@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- Primary Meta -->
+  <meta name="description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
+  <meta name="keywords" content="url checker, url validator, url parser online, url encode decode, query string parser, url检查">
+  <meta name="author" content="ToolkitBox">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://url.toolkitbox.org/zh/">
+  <link rel="alternate" hreflang="en" href="https://url.toolkitbox.org/">
+  <link rel="alternate" hreflang="zh-CN" href="https://url.toolkitbox.org/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://url.toolkitbox.org/">
+<!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="URL Checker - 免费在线工具">
+  <meta property="og:description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
+  <meta property="og:url" content="https://url.toolkitbox.org/zh/">
+<meta property="og:site_name" content="URL Checker">
+  <meta property="og:locale" content="zh_CN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="URL Checker - 免费在线工具">
+  <meta name="twitter:description" content="URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。">
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Checker - 免费在线工具 | 浏览器端处理 · 隐私安全</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "URL Checker",
+  "description": "URL验证与解析工具。检查URL有效性、解析各组件、批量验证、编码解码、查询参数解析。开发者必备。",
+  "url": "https://url.toolkitbox.org/zh/",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Validate URL syntax",
+    "Parse protocol, host, path, query, and hash",
+    "Batch check multiple URLs",
+    "Encode and decode URL strings",
+    "Parse query strings into key-value rows",
+    "Check HTTPS and IP-host indicators"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "ToolkitBox"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-CN",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "URL Checker 会检查什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "会验证 URL 语法，并解析协议、主机、端口、路径、查询参数和 Hash。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以批量检查 URL 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。在批量检查标签页中每行输入一个 URL，即可一起验证。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持 URL 编码和解码吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持，可对 URL 字符串和查询参数值进行编码/解码。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这是可用性监控工具吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不是。它主要用于浏览器端结构验证和解析，不是网络连通性监控。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-inner">
+        <h1 class="logo">🔗 URL Checker</h1>
+        <p class="tagline">URL 验证 · 结构解析 · 批量检查 · 编码解码 · 查询参数解析</p>
+        <nav class="language-switcher" aria-label="Language"><a class="home-link" href="https://toolkitbox.org/zh/">工具首页</a><a class="" href="../" lang="en">EN</a><a class="active" href="./" lang="zh-CN">中文</a></nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container">
+    <!-- Tab Navigation -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="checker" tabindex="0">
+        <span class="tab-icon">✅</span>
+        <span class="tab-label">验证与解析</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="batch" tabindex="-1">
+        <span class="tab-icon">📋</span>
+        <span class="tab-label">批量检查</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="encode" tabindex="-1">
+        <span class="tab-icon">🔒</span>
+        <span class="tab-label">编码/解码</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="querystring" tabindex="-1">
+        <span class="tab-icon">🔍</span>
+        <span class="tab-label">查询参数</span>
+      </button>
+    </nav>
+
+    <!-- === Tab: URL Checker === -->
+    <section class="tab-panel active" id="panel-checker" role="tabpanel">
+      <div class="panel-body">
+        <div class="input-group">
+          <label for="check-input">输入 URL</label>
+          <div class="input-row">
+            <input type="url" id="check-input" class="url-input" placeholder="https://example.com/path?query=value#fragment" spellcheck="false">
+            <button class="btn btn-primary" onclick="checkURL()">🔍 检查</button>
+            <button class="btn btn-sm" onclick="loadUrlSample()">📝 示例</button>
+          </div>
+        </div>
+
+        <div id="check-result" class="result-section">
+          <div class="placeholder-text">输入 URL 后点击检查</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Tab: Batch === -->
+    <section class="tab-panel" id="panel-batch" role="tabpanel" hidden>
+      <div class="panel-body">
+        <div class="input-group">
+          <label for="batch-input">批量输入 URL（每行一个）</label>
+          <textarea id="batch-input" class="code-editor" placeholder="https://example.com&#10;https://google.com&#10;not-a-url&#10;ftp://files.example.org" spellcheck="false"></textarea>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="batchCheck()">✅ 批量验证</button>
+          <button class="btn btn-sm" onclick="loadBatchSample()">📝 示例</button>
+          <button class="btn btn-sm" onclick="clearBatch()">清空</button>
+          <span id="batch-stats" class="stats-text"></span>
+        </div>
+        <div id="batch-result" class="result-section batch-result">
+          <div class="placeholder-text">点击「批量验证」检查所有 URL</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- === Tab: Encode/Decode === -->
+    <section class="tab-panel" id="panel-encode" role="tabpanel" hidden>
+      <div class="panel-body">
+        <div class="direction-bar">
+          <button class="dir-btn active" data-dir="encode">编码 →</button>
+          <button class="dir-btn" data-dir="decode">← 解码</button>
+        </div>
+        <div class="input-group">
+          <label for="enc-input">输入</label>
+          <textarea id="enc-input" class="code-editor" placeholder="粘贴要处理的文本..." spellcheck="false" style="min-height:140px"></textarea>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="processEncode()">⚡ 转换</button>
+          <label class="checkbox-label">
+            <input type="checkbox" id="opt-encode-all" checked>
+            编码所有字符（encodeURIComponent）
+          </label>
+        </div>
+        <div class="input-group">
+          <label for="enc-output">输出</label>
+          <textarea id="enc-output" class="code-editor" readonly placeholder="结果将显示在这里..." spellcheck="false" style="min-height:140px"></textarea>
+          <div class="editor-actions" style="margin-top: 6px;">
+            <button class="btn btn-sm" onclick="copyEncOutput()">📋 复制</button>
+          </div>
+        </div>
+        <div id="enc-status" class="status-bar"></div>
+      </div>
+    </section>
+
+    <!-- === Tab: Query String === -->
+    <section class="tab-panel" id="panel-querystring" role="tabpanel" hidden>
+      <div class="panel-body">
+        <div class="input-group">
+          <label for="qs-input">输入 URL 或查询字符串</label>
+          <input type="text" id="qs-input" class="url-input" placeholder="?key1=value1&key2=value2&key3=a%20b%20c" spellcheck="false">
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-primary" onclick="parseQueryString()">🔍 解析</button>
+          <button class="btn btn-sm" onclick="loadQSSample()">📝 示例</button>
+        </div>
+        <div id="qs-result" class="result-section">
+          <div class="placeholder-text">输入查询字符串后点击解析</div>
+        </div>
+      </div>
+    </section>
+    <section class="seo-content" aria-label="工具说明和常见问题">
+      <div class="seo-block">
+        <h2>URL Checker 是什么？</h2>
+        <p>一个用于 URL 验证、结构解析、批量检查、编码解码和查询参数解析的浏览器端工具。</p>
+      </div>
+      <div class="seo-grid">
+        <div class="seo-block">
+          <h2>主要功能</h2>
+          <ul><li>Validate URL syntax</li><li>Parse protocol, host, path, query, and hash</li><li>Batch check multiple URLs</li><li>Encode and decode URL strings</li><li>Parse query strings into key-value rows</li><li>Check HTTPS and IP-host indicators</li></ul>
+        </div>
+        <div class="seo-block">
+          <h2>适合场景</h2>
+          <ul><li>开发、调试或发布前的日常处理</li><li>在浏览器端快速完成任务，减少数据上传</li><li>为技术文档、测试数据或线上内容做准备</li></ul>
+        </div>
+      </div>
+      <div class="seo-block faq-list">
+        <h2>常见问题</h2>
+        <details><summary>URL Checker 会检查什么？</summary><p>会验证 URL 语法，并解析协议、主机、端口、路径、查询参数和 Hash。</p></details>
+        <details><summary>可以批量检查 URL 吗？</summary><p>可以。在批量检查标签页中每行输入一个 URL，即可一起验证。</p></details>
+        <details><summary>支持 URL 编码和解码吗？</summary><p>支持，可对 URL 字符串和查询参数值进行编码/解码。</p></details>
+        <details><summary>这是可用性监控工具吗？</summary><p>不是。它主要用于浏览器端结构验证和解析，不是网络连通性监控。</p></details>
+      </div>
+      <div class="seo-block related-tools">
+        <h2>相关工具</h2>
+        <div class="related-links"><a href="https://json.toolkitbox.org/zh/">JSON 格式化</a><a href="https://base64.toolkitbox.org/zh/">Base64 编码解码</a><a href="https://ssl.toolkitbox.org/zh/">SSL 证书检查</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>🔗 URL Checker — 所有处理在浏览器端完成</p>
+      <p class="footer-small">纯前端工具 · 零服务端 · 隐私安全</p>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

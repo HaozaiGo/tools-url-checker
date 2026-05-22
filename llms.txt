@@ -1,0 +1,44 @@
+# URL Checker
+
+> A browser-based URL checker for validating URL syntax, parsing components, encoding or decoding strings, and inspecting query parameters.
+
+Canonical URL: https://url.toolkitbox.org/
+Chinese URL: https://url.toolkitbox.org/zh/
+
+## What it does
+
+- Validate URL syntax
+- Parse protocol, host, path, query, and hash
+- Batch check multiple URLs
+- Encode and decode URL strings
+- Parse query strings into key-value rows
+- Check HTTPS and IP-host indicators
+
+## Best for
+
+- Debug redirect URLs
+- Inspect tracking parameters
+- Validate URL lists
+- Encode query values safely
+
+## Privacy
+
+This tool is designed for browser-based processing whenever possible. User-provided content is not stored by ToolkitBox.
+
+## FAQ
+
+### What does URL Checker validate?
+
+It checks URL syntax and parses components such as protocol, host, port, path, query parameters, and hash.
+
+### Can I batch check URLs?
+
+Yes. Use the batch tab, enter one URL per line, and validate them together.
+
+### Does it support URL encoding and decoding?
+
+Yes. The tool can encode or decode URL strings and query parameter values.
+
+### Is this a live uptime checker?
+
+No. It validates and parses URL structure in the browser; it is not a network uptime monitor.
