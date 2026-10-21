@@ -1,0 +1,25 @@
+module.exports = async (page, assert, lang) => {
+  await page.fill('#check-input','https://example.test:8443/a?q=%E4%B8%AD%E6%96%87&q=2#part');
+  await page.click('[onclick="checkURL()"]');
+  assert.match(await page.textContent('#check-result'), /中文/);
+  assert.match(await page.textContent('#check-result'),lang === 'en' ? /Valid URL syntax/ : /语法有效/);
+  await page.fill('#check-input','https://exa mple.test'); await page.press('#check-input','Enter');
+  assert.equal(await page.locator('#check-result .url-invalid').count(),1, await page.textContent('#check-result'));
+  await page.fill('#check-input','mailto:hello@example.test'); await page.press('#check-input','Enter');
+  assert.match(await page.textContent('#check-result'), /mailto:/);
+  await page.click('[data-tab="batch"]'); await page.fill('#batch-input','https://example.test\nhttps://\nlocalhost:3000');
+  await page.click('[onclick="batchCheck()"]');
+  assert.equal(await page.locator('.batch-item .batch-status.batch-ok').count(),2);
+  assert.equal(await page.locator('.batch-item .batch-status.batch-bad').count(),1);
+  await page.click('[data-tab="querystring"]');
+  await page.fill('#qs-input','https://example.test/?a=1&a=%23encoded#fragment'); await page.click('[onclick="parseQueryString()"]');
+  assert.deepEqual(await page.locator('#qs-result .qs-value').allTextContents(),['1','#encoded']);
+  await page.fill('#qs-input','https://example.test/#fragment'); await page.click('[onclick="parseQueryString()"]');
+  assert.equal(await page.locator('#qs-result table').count(),0);
+  await page.click('[data-tab="encode"]'); await page.fill('#enc-input','中文 + /');
+  await page.click('[onclick="processEncode()"]'); const encoded = await page.inputValue('#enc-output');
+  await page.click('[data-dir="decode"]'); await page.fill('#enc-input',encoded); await page.click('[onclick="processEncode()"]');
+  assert.equal(await page.inputValue('#enc-output'),'中文 + /');
+  await page.fill('#enc-input','a+b'); await page.click('[onclick="processEncode()"]'); assert.equal(await page.inputValue('#enc-output'),'a+b');
+  await page.fill('#enc-input','%E0%A4'); await page.click('[onclick="processEncode()"]'); assert.match(await page.getAttribute('#enc-status','class'),/error/);
+};

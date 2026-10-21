@@ -1,5 +1,19 @@
 /* === URL Checker - App Logic === */
 
+function uiText(en, zh) {
+  return document.documentElement.lang.startsWith('zh') ? zh : en;
+}
+
+function parseURL(input) {
+  const hasScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(input);
+  const hostAndPort = /^(?:localhost|[^/?#:]+\.[^/?#:]+):\d+(?:[/?#]|$)/i.test(input);
+  const normalized = input.startsWith('//') ? 'https:' + input : hasScheme && !hostAndPort ? input : 'https://' + input;
+  const url = new URL(normalized);
+  // Some browser URL parsers retain escaped forbidden host characters.
+  if (/[\s%]/.test(url.hostname)) throw new TypeError('Invalid URL hostname');
+  return url;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
   initEncodeDir();
@@ -47,7 +61,7 @@ function checkURL() {
   const result = document.getElementById('check-result');
 
   if (!input) {
-    result.innerHTML = '<div class="placeholder-text">请输入 URL</div>';
+    result.textContent = uiText('Enter a URL', '请输入 URL');
     return;
   }
 
@@ -57,60 +71,54 @@ function checkURL() {
   let errorMsg = '';
 
   try {
-    // Add protocol if missing
-    let normalized = input;
-    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(normalized)) {
-      normalized = 'https://' + normalized;
-    }
-    url = new URL(normalized);
+    url = parseURL(input);
     valid = true;
   } catch (e) {
     errorMsg = e.message;
   }
 
   const statusClass = valid ? 'url-valid' : 'url-invalid';
-  const statusText = valid ? '✅ 有效 URL' : '❌ 无效 URL';
+  const statusText = valid ? uiText('Valid URL syntax', 'URL 语法有效') : uiText('Invalid URL', '无效 URL');
 
   let html = `<div class="${statusClass}" style="font-size:1rem;margin-bottom:12px">${statusText}</div>`;
 
   if (!valid) {
     html += `<div style="color:var(--error);font-size:.82rem">${escapeHtml(errorMsg)}</div>`;
     // Check if input has spaces
-    if (input.includes(' ')) html += '<div style="color:var(--warning);font-size:.78rem;margin-top:4px">⚠️ URL 中包含空格</div>';
+    if (input.includes(' ')) html += '<div>' + uiText('URL contains spaces', 'URL 中包含空格') + '</div>';
     result.innerHTML = html;
     return;
   }
 
   // URL components
   const components = [
-    { label: '完整 URL', value: url.href },
-    { label: '协议', value: url.protocol },
-    { label: '主机名', value: url.hostname },
-    { label: '端口', value: url.port || '(默认)' },
-    { label: '主机+端口', value: url.host },
-    { label: '路径', value: url.pathname || '/' },
-    { label: '查询字符串', value: url.search || '(无)' },
-    { label: 'Hash/片段', value: url.hash || '(无)' },
-    { label: '用户名', value: url.username || '(无)' },
+    { label: uiText('Full URL', '完整 URL'), value: url.href },
+    { label: uiText('Protocol', '协议'), value: url.protocol },
+    { label: uiText('Hostname', '主机名'), value: url.hostname },
+    { label: uiText('Port', '端口'), value: url.port || uiText('(default)', '(默认)') },
+    { label: uiText('Host and port', '主机+端口'), value: url.host },
+    { label: uiText('Path', '路径'), value: url.pathname },
+    { label: uiText('Query string', '查询字符串'), value: url.search || uiText('(none)', '(无)') },
+    { label: uiText('Fragment', '片段'), value: url.hash || uiText('(none)', '(无)') },
+    { label: uiText('Username', '用户名'), value: url.username || uiText('(none)', '(无)') },
   ];
 
   // Security analysis
   const security = [];
-  if (url.protocol === 'https:') security.push({ label: 'HTTPS', value: '✅ 安全', cls: 'url-valid' });
-  else if (url.protocol === 'http:') security.push({ label: 'HTTPS', value: '⚠️ 未加密', cls: 'url-invalid' });
-  else security.push({ label: '协议', value: `ℹ️ ${url.protocol}`, cls: '' });
+  if (url.protocol === 'https:') security.push({ label: 'HTTPS', value: uiText('Encrypted scheme (site not verified)', '加密协议（未验证网站安全性）'), cls: 'url-valid' });
+  else if (url.protocol === 'http:') security.push({ label: 'HTTPS', value: uiText('Unencrypted', '未加密'), cls: 'url-invalid' });
+  else security.push({ label: uiText('Protocol', '协议'), value: url.protocol, cls: '' });
 
-  const isIP = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(url.hostname);
-  if (isIP) security.push({ label: '主机类型', value: 'IP 地址（非域名）', cls: 'url-invalid' });
-  else security.push({ label: '主机类型', value: '域名', cls: 'url-valid' });
+  const isIP = /^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(url.hostname) || url.hostname.startsWith('[');
+  security.push({ label: uiText('Host type', '主机类型'), value: !url.hostname ? uiText('No host', '无主机') : isIP ? uiText('IP address', 'IP 地址') : uiText('Hostname', '主机名'), cls: '' });
 
   const hasPath = url.pathname && url.pathname !== '/';
   const hasQuery = url.search.length > 0;
-  if (hasQuery) security.push({ label: '含参数', value: `✅ ${url.searchParams.size} 个参数`, cls: '' });
+  if (hasQuery) security.push({ label: uiText('Parameters', '参数'), value: String(url.searchParams.size), cls: '' });
 
   // Path depth
   const pathDepth = url.pathname.split('/').filter(Boolean).length;
-  security.push({ label: '路径深度', value: `${pathDepth} 层`, cls: '' });
+  security.push({ label: uiText('Path depth', '路径深度'), value: String(pathDepth), cls: '' });
 
   // Build details
   html += '<div class="detail-grid">';
@@ -120,7 +128,7 @@ function checkURL() {
   html += '</div>';
 
   // Security section
-  html += '<div style="margin-top:16px"><div style="font-size:.82rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">🔒 安全检查</div><div class="detail-grid">';
+  html += '<div style="margin-top:16px"><div>' + uiText('Protocol analysis', '协议分析') + '</div><div class="detail-grid">';
   for (const s of security) {
     html += `<div class="detail-item"><span class="detail-label">${escapeHtml(s.label)}</span><span class="${s.cls || 'detail-value'}">${escapeHtml(s.value)}</span></div>`;
   }
@@ -128,8 +136,8 @@ function checkURL() {
 
   // Query parameters (if any)
   if (hasQuery) {
-    html += '<div style="margin-top:16px"><div style="font-size:.82rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">🔍 查询参数</div>';
-    html += '<table class="qs-table"><tr><th>参数名</th><th>值</th></tr>';
+    html += '<div style="margin-top:16px"><div>' + uiText('Query parameters', '查询参数') + '</div>';
+    html += `<table class="qs-table"><tr><th>${uiText('Name', '参数名')}</th><th>${uiText('Value', '值')}</th></tr>`;
     for (const [key, val] of url.searchParams) {
       html += `<tr><td class="qs-name">${escapeHtml(key)}</td><td class="qs-value">${escapeHtml(val)}</td></tr>`;
     }
@@ -145,7 +153,7 @@ function batchCheck() {
   const result = document.getElementById('batch-result');
 
   if (!input) {
-    result.innerHTML = '<div class="placeholder-text">请输入要检查的 URL</div>';
+    result.textContent = uiText('Enter URLs to check', '请输入要检查的 URL');
     document.getElementById('batch-stats').textContent = '';
     return;
   }
@@ -157,8 +165,7 @@ function batchCheck() {
   for (const line of lines) {
     let valid = false;
     try {
-      const norm = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(line) ? line : 'https://' + line;
-      new URL(norm);
+      parseURL(line);
       valid = true;
       validCount++;
     } catch {
@@ -167,11 +174,11 @@ function batchCheck() {
 
     const icon = valid ? '✅' : '❌';
     const statusClass = valid ? 'batch-ok' : 'batch-bad';
-    html += `<div class="batch-item"><span class="batch-icon">${icon}</span><span class="batch-url ${statusClass}">${escapeHtml(line)}</span><span class="batch-status ${statusClass}">${valid ? '有效' : '无效'}</span></div>`;
+    html += `<div class="batch-item"><span class="batch-icon">${icon}</span><span class="batch-url ${statusClass}">${escapeHtml(line)}</span><span class="batch-status ${statusClass}">${valid ? uiText('Valid syntax', '语法有效') : uiText('Invalid', '无效')}</span></div>`;
   }
 
   result.innerHTML = html;
-  document.getElementById('batch-stats').textContent = `共 ${lines.length} 个 · ✅ ${validCount} · ❌ ${invalidCount}`;
+  document.getElementById('batch-stats').textContent = uiText(`${lines.length} total`, `共 ${lines.length} 个`) + ` · ✅ ${validCount} · ❌ ${invalidCount}`;
 }
 
 /* ======== ENCODE/DECODE ======== */
@@ -188,10 +195,10 @@ function processEncode() {
     let result;
     if (dir === 'encode') {
       result = encodeAll ? encodeURIComponent(input) : encodeURI(input);
-      showStatus(status, `✅ 编码完成: ${input.length} → ${result.length} 字符`, 'success');
+      showStatus(status, uiText('Encoded: ', '编码完成: ') + `${input.length} → ${result.length}`, 'success');
     } else {
-      result = decodeURIComponent(input.replace(/\+/g, ' '));
-      showStatus(status, `✅ 解码完成: ${input.length} → ${result.length} 字符`, 'success');
+      result = encodeAll ? decodeURIComponent(input) : decodeURI(input);
+      showStatus(status, uiText('Decoded: ', '解码完成: ') + `${input.length} → ${result.length}`, 'success');
     }
     output.value = result;
   } catch (e) {
@@ -206,19 +213,27 @@ function parseQueryString() {
   const result = document.getElementById('qs-result');
 
   if (!input) {
-    result.innerHTML = '<div class="placeholder-text">请输入查询字符串或 URL</div>';
+    result.textContent = uiText('Enter a query string or URL', '请输入查询字符串或 URL');
     return;
   }
 
   // Extract query string
-  let qs = input;
-  const qmIdx = input.indexOf('?');
-  if (qmIdx >= 0) {
-    qs = input.substring(qmIdx + 1);
+  let qs;
+  try {
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(input) || input.startsWith('//')) {
+      qs = parseURL(input).search.slice(1);
+    } else {
+      const withoutHash = input.split('#')[0];
+      const qmIdx = withoutHash.indexOf('?');
+      qs = qmIdx >= 0 ? withoutHash.slice(qmIdx + 1) : withoutHash;
+    }
+  } catch {
+    result.textContent = uiText('Invalid URL', '无效 URL');
+    return;
   }
 
   if (!qs) {
-    result.innerHTML = '<div class="placeholder-text">未找到查询字符串</div>';
+    result.textContent = uiText('No query string found', '未找到查询字符串');
     return;
   }
 
@@ -226,12 +241,12 @@ function parseQueryString() {
   const entries = [...params.entries()];
 
   if (entries.length === 0) {
-    result.innerHTML = '<div class="placeholder-text">未找到查询参数</div>';
+    result.textContent = uiText('No query parameters found', '未找到查询参数');
     return;
   }
 
-  let html = `<div class="qs-count">共 ${entries.length} 个参数</div>`;
-  html += '<table class="qs-table"><tr><th>#</th><th>参数名</th><th>值</th><th>编码值</th></tr>';
+  let html = `<div class="qs-count">${uiText(`${entries.length} parameters`, `共 ${entries.length} 个参数`)}</div>`;
+  html += `<table class="qs-table"><tr><th>#</th><th>${uiText('Name', '参数名')}</th><th>${uiText('Value', '值')}</th><th>${uiText('Encoded value', '编码值')}</th></tr>`;
 
   for (let i = 0; i < entries.length; i++) {
     const [key, val] = entries[i];
@@ -273,15 +288,20 @@ function loadQSSample() {
 }
 function clearBatch() {
   document.getElementById('batch-input').value = '';
-  document.getElementById('batch-result').innerHTML = '<div class="placeholder-text">点击「批量验证」检查所有 URL</div>';
+  document.getElementById('batch-result').textContent = uiText('Enter URLs to validate', '点击「批量验证」检查所有 URL');
   document.getElementById('batch-stats').textContent = '';
 }
 
 /* ======== COPY ======== */
-function copyEncOutput() {
+async function copyEncOutput() {
   const val = document.getElementById('enc-output').value;
-  if (!val) { showToast('❌ 没有内容'); return; }
-  navigator.clipboard.writeText(val).then(() => showToast('✅ 已复制'));
+  if (!val) { showToast(uiText('No content', '没有内容')); return; }
+  try {
+    await navigator.clipboard.writeText(val);
+    showToast(uiText('Copied', '已复制'));
+  } catch {
+    showToast(uiText('Copy failed', '复制失败'));
+  }
 }
 
 /* ======== UTILITIES ======== */
